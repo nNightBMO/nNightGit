@@ -246,10 +246,19 @@ func Create(o CreateOptions, emit Emit) error {
 	}
 	hasCommits := headErr == nil || committed
 
+	// Resolve the full owner/name so messages and the remote are correct
+	// even when only a bare repository name was given.
+	fullName := o.Name
+	if !strings.Contains(fullName, "/") {
+		if u, err := gh.Viewer(); err == nil && u != nil && u.Login != "" {
+			fullName = u.Login + "/" + fullName
+		}
+	}
+
 	doPush := o.Push && hasCommits
-	emit(fmt.Sprintf("Creating github.com/%s (%s)", o.Name, o.Visibility))
+	emit(fmt.Sprintf("Creating github.com/%s (%s)", fullName, o.Visibility))
 	if err := gh.Create(gh.CreateOpts{
-		Name:        o.Name,
+		Name:        fullName,
 		Dir:         abs,
 		Visibility:  o.Visibility,
 		Description: o.Description,
@@ -257,11 +266,11 @@ func Create(o CreateOptions, emit Emit) error {
 	}); err != nil {
 		return err
 	}
-	emit("Repository created: https://github.com/" + o.Name)
+	emit("Repository created: https://github.com/" + fullName)
 
 	// Make sure the remote exists even without a push.
 	if !git.HasRemote(abs, "origin") {
-		if _, url, err := gh.ViewURL(o.Name); err == nil {
+		if _, url, err := gh.ViewURL(fullName); err == nil {
 			_ = git.AddRemote(abs, "origin", strings.TrimSuffix(url, ".git")+".git")
 		}
 	}
