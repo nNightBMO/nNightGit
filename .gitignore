@@ -1,0 +1,16 @@
+# Binaries and build output
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+
+# Go workspace
+go.work
+go.work.sum
+
+# Editor / OS noise
+.idea/
+.vscode/
+*.swp
+.DS_Store
