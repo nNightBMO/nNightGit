@@ -32,7 +32,7 @@ ngit update     # stage, commit and push everything that belongs to the repo
 
 ## Requirements
 
-- Go ≥ 1.24 to build; at runtime only:
+- Go ≥ 1.27 to build; at runtime only:
   - [`git`](https://git-scm.com)
   - [`gh`](https://cli.github.com) — authenticated (`gh auth login`)
 
@@ -95,13 +95,18 @@ Hello, nNight!  Manage your GitHub repositories from the terminal.
 | `esc` | everywhere | go back |
 | `?` | everywhere | help overlay |
 | `ctrl+c` | everywhere | quit |
-| `n`, `.`, `~`, `l`, `h` | directory picker | new dir, hidden files, home, descend, parent |
+| `q` | home, log | quit / go back |
+| `n`, `.`, `~`, `l`, `h` | directory picker | new dir, toggle hidden, home, descend, parent |
 | `space` | file tree | include / exclude a file or directory |
-| `r` | file tree, status, lists | rescan / refresh |
+| `r` | file tree, status, repo list, remote browser | rescan / refresh |
+| `g`, `G` | any list | jump to top / bottom |
 | `u`, `p`, `f` | status | update (commit+push), push, select files |
-| `/` | repo list | filter repositories |
-| `c`, `b`, `o`, `s`, `e`, `d` | repo list/detail | clone, browse, open, star, edit, delete |
-| `d` | remote browser | download file or directory |
+| `/` | repo list | filter repositories (matches name, owner, description) |
+| `enter` | repo list | repository details |
+| `c`, `b`, `o` | repo list | clone to…, browse files, open in browser |
+| `j`, `k`, `enter` | repository details | choose and run an action (clone, browse, edit, open, star, delete) |
+| `d` | remote browser, file preview | download file or directory |
+| `tab` / `shift+tab`, `←→` | create/edit forms | move between fields, change options |
 
 Long operations (create, clone, push, update, download) run on a streaming
 output screen — you see every line as it happens.
@@ -127,14 +132,14 @@ State lives in `~/.config/ngit/config.json`:
 ```json
 {
   "recent": ["/home/you/projects/my-app"],
-  "lastRepo": "/home/you/projects/my-app",
+  "last_repo": "/home/you/projects/my-app",
   "defaults": {
     "visibility": "private",
     "description": "",
     "license": "MIT",
     "gitignore": "Go",
-    "addReadme": true,
-    "pushAfterCreate": true
+    "add_readme": true,
+    "push_after_create": true
   }
 }
 ```

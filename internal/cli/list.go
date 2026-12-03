@@ -66,7 +66,7 @@ func newListCmd() *cobra.Command {
 			return nil
 		},
 	}
-	cmd.Flags().StringVarP(&search, "search", "s", "", "filter by name or description")
+	cmd.Flags().StringVarP(&search, "search", "s", "", "filter by name, owner or description (case-insensitive)")
 	cmd.Flags().IntVar(&limit, "limit", 100, "maximum number of repositories")
 	return cmd
 }
