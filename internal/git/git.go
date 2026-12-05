@@ -263,7 +263,7 @@ func LastCommit(dir string) (hash, subject, date string, err error) {
 	if err != nil {
 		return "", "", "", ErrNoCommits
 	}
-	parts := strings.Split(strings.TrimRight(string(out), "\n"), "\x00")
+	parts := strings.Split(strings.TrimRight(string(out), "\r\n"), "\x00")
 	if len(parts) != 3 {
 		return "", "", "", ErrNoCommits
 	}
@@ -278,6 +278,7 @@ func RecentCommits(dir string, n int) ([][3]string, error) {
 	}
 	var res [][3]string
 	for _, line := range strings.Split(strings.TrimRight(string(out), "\n"), "\n") {
+		line = strings.TrimSuffix(line, "\r") // tolerate CRLF output
 		if line == "" {
 			continue
 		}

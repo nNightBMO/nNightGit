@@ -109,7 +109,12 @@ func readLines(path string) ([]string, error) {
 	if s == "" {
 		return nil, nil
 	}
-	return strings.Split(s, "\n"), nil
+	lines := strings.Split(s, "\n")
+	// Tolerate CRLF line endings (Windows checkouts with core.autocrlf).
+	for i, l := range lines {
+		lines[i] = strings.TrimSuffix(l, "\r")
+	}
+	return lines, nil
 }
 
 func writeLines(path string, lines []string) error {

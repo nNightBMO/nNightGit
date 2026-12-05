@@ -7,6 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/nNightBMO/ngit/internal/fsutil"
 	"github.com/nNightBMO/ngit/internal/gh"
 	git "github.com/nNightBMO/ngit/internal/git"
 	"github.com/nNightBMO/ngit/internal/ops"
@@ -35,7 +36,7 @@ git has a user identity (derived from your GitHub account when missing).`,
 			}
 			if git.IsRepo(abs) {
 				root, _ := git.Root(abs)
-				if root == abs {
+				if fsutil.SamePath(root, abs) {
 					return fmt.Errorf("already a git repository: %s", abs)
 				}
 				return fmt.Errorf("directory is already inside a git repository: %s", root)

@@ -54,7 +54,11 @@ func (m *statusModel) onShow() tea.Cmd {
 		}
 		d.ahead, d.behind, d.upOK, _ = git.AheadBehind(root)
 		if h, s, date, err := git.LastCommit(root); err == nil {
-			d.last = h + " " + s + " (" + date[:10] + ")"
+			day := date
+			if len(day) > 10 {
+				day = day[:10]
+			}
+			d.last = h + " " + s + " (" + day + ")"
 		} else {
 			d.last = "no commits yet"
 		}

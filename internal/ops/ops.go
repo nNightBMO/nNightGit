@@ -171,7 +171,7 @@ func Create(o CreateOptions, emit Emit) error {
 		if err != nil {
 			return err
 		}
-		if root != abs {
+		if !fsutil.SamePath(root, abs) {
 			return fmt.Errorf("directory is inside another repository (%s) — nested repositories are not supported", root)
 		}
 	} else {

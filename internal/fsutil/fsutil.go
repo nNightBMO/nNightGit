@@ -6,9 +6,21 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strings"
 )
+
+// SamePath reports whether two paths refer to the same filesystem location.
+// On Windows paths are case-insensitive and may use either separator, so the
+// comparison folds case after normalization; elsewhere it is exact.
+func SamePath(a, b string) bool {
+	a, b = filepath.Clean(a), filepath.Clean(b)
+	if runtime.GOOS == "windows" {
+		return strings.EqualFold(a, b)
+	}
+	return a == b
+}
 
 // Entry is a repository-relative filesystem entry.
 type Entry struct {

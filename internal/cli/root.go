@@ -7,6 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/nNightBMO/ngit/internal/console"
 	"github.com/nNightBMO/ngit/internal/git"
 	"github.com/nNightBMO/ngit/internal/tui"
 )
@@ -19,6 +20,7 @@ func Execute(version string, args []string) error {
 	if version != "" {
 		Version = version
 	}
+	console.Enable()
 	root := newRootCmd()
 	root.SetArgs(args)
 	if err := root.Execute(); err != nil {

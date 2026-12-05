@@ -144,6 +144,10 @@ func (m *remoteModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		if !m.previewBinary {
 			content := string(msg.data)
 			lines := strings.Split(content, "\n")
+			// Strip CR so Windows-line-ending files preview cleanly.
+			for i, l := range lines {
+				lines[i] = strings.TrimSuffix(l, "\r")
+			}
 			if len(lines) > 5000 {
 				lines = lines[:5000]
 				lines = append(lines, "… (truncated)")

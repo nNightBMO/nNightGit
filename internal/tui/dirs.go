@@ -76,7 +76,7 @@ func (m *dirsModel) loadDir(dir string) {
 	}
 	m.cwd = abs
 	m.rows = nil
-	if abs != string(filepath.Separator) {
+	if filepath.Dir(abs) != abs {
 		m.rows = append(m.rows, dirRow{name: "..", isDir: true, isUp: true,
 			path: filepath.Dir(abs)})
 	}
@@ -173,7 +173,7 @@ func (m *dirsModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		case "G":
 			m.cursor = len(m.rows) - 1
 		case "h", "left", "backspace":
-			if m.cwd != string(filepath.Separator) {
+			if filepath.Dir(m.cwd) != m.cwd {
 				m.loadDir(filepath.Dir(m.cwd))
 			}
 		case "l", "right":

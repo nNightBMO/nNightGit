@@ -47,7 +47,8 @@ push come from ~/.config/ngit/config.json.`,
 			} else {
 				name = filepath.Base(abs)
 			}
-			if name == "" || name == "." || name == string(filepath.Separator) {
+			if name == "" || name == "." || name == "/" ||
+				name == string(filepath.Separator) || filepath.VolumeName(name) != "" {
 				return errors.New("cannot derive a repository name from this path — pass one explicitly")
 			}
 

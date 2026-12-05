@@ -36,6 +36,9 @@ ngit update     # stage, commit and push everything that belongs to the repo
   - [`git`](https://git-scm.com)
   - [`gh`](https://cli.github.com) — authenticated (`gh auth login`)
 
+Supported platforms: **Linux**, **macOS** and **Windows** (amd64 and arm64 each). The
+TUI enables UTF-8 on the Windows console automatically, so non-ASCII paths work.
+
 ## Install
 
 ```sh
@@ -45,7 +48,14 @@ make build          # → bin/ngit
 make install        # → $GOPATH/bin/ngit
 ```
 
-Cross-compiled release binaries: `make release` (linux/darwin/windows, amd64+arm64).
+Without `make` (any platform, including Windows):
+
+```sh
+go build -o ngit ./cmd/ngit        # Windows: go build -o ngit.exe ./cmd/ngit
+```
+
+Cross-compiled release binaries: `make release` (linux/darwin/windows, amd64+arm64),
+written to `dist/` (`ngit-<os>-<arch>[.exe]`).
 
 ## Quick start
 
